@@ -40,56 +40,28 @@ function CustomsPrice() {
       number: 1,
       name: t("table1"),
       corridor: "",
-      price: "$100",
+      price: "120₾",
     },
     {
       key: "2",
       number: 2,
       name: t("table2"),
-      corridor: t("green"),
-      price: "$100",
+      corridor: "",
+      price: "50₾",
     },
     {
       key: "3",
       number: 3,
-      name: t("table2"),
-      corridor: t("yellow"),
-      price: "$120",
+      name: t("table3"),
+      corridor: "",
+      price: "10₾",
     },
     {
       key: "4",
       number: 4,
-      name: t("table2"),
-      corridor: t("red"),
-      price: "$160",
-    },
-    {
-      key: "5",
-      number: 5,
-      name: t("table3"),
+      name: t("table7"),
       corridor: "",
-      price: "$100",
-    },
-    {
-      key: "6",
-      number: 6,
-      name: t("table4"),
-      corridor: t("any"),
-      price: "$10/item",
-    },
-    {
-      key: "7",
-      number: 7,
-      name: t("table5"),
-      corridor: "",
-      price: "$50",
-    },
-    {
-      key: "8",
-      number: 8,
-      name: t("table6"),
-      corridor: "",
-      price: "$40",
+      price: "",
     },
   ];
 
@@ -104,7 +76,7 @@ function CustomsPrice() {
     
 
     return ( 
-        <div className={styles.customsPrice}>
+        <div className={styles.customsPrice} id='offers'>
           <h1 className={styles.title}>{t("offersTitle")}</h1>
           <div className={styles.containerTable}>
             <Table

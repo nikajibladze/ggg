@@ -11,7 +11,7 @@ function About() {
     const { t } = useTranslation();
 
     return (
-        <div className={styles.aboutUs}>
+        <div className={styles.aboutUs} id='about'>
            <div className={styles.container}>
                 <img src={Services} />
                 <div className={styles.containerChild}>

@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import styles from './navbar.module.css';
-import {Link} from 'react-scroll'
 import ChangeLanguage from '../changeLanguage/changeLanguage';
 import Login from '../../assets/telephone.svg'
 import Hamburger from '../../assets/hamburgerMenu.svg'
@@ -9,9 +8,17 @@ import Login1 from '../../assets/telephoneBlue1.svg'
 import CustomsLogo from '../../assets/customsLogo.svg'
 import CustomsLogoColored from '../../assets/logoColored.svg'
 import { useTranslation } from 'react-i18next';
+import { motion } from "framer-motion";
+import { Link } from "react-scroll";
+import { Menu, X, Home, Info, Briefcase, Layers, Box, Phone } from "lucide-react";
 
 
 function Navbar() {
+  const [isOpen, setIsOpen] = useState(false);
+
+    const toggleSidebar = () => {
+        setIsOpen(!isOpen);
+    };
 
     const { t } = useTranslation();
 
@@ -44,9 +51,9 @@ function Navbar() {
       {isMobile ? (
         <div className={`${styles.mobileNav} ${scrolling ? styles.navbarScrolled : ""}`}>
           {scrolling ? (
-              <img src={HamburgerScrolled} className={styles.hamburger} />
+              <img src={HamburgerScrolled} className={styles.hamburger} onClick={toggleSidebar} />
           ): (
-            <img src={Hamburger} className={styles.hamburger} />
+            <img src={Hamburger} className={styles.hamburger} onClick={toggleSidebar} />
           )}
           {scrolling ? (
               <img src={CustomsLogoColored} className={styles.logo} />
@@ -56,9 +63,13 @@ function Navbar() {
           <div className={styles.mobileNavItems}>
             <ChangeLanguage/>
             {scrolling ? (
+              <a className={styles.dial} href='tel:+995500703003'>
             <img src={Login1} className={styles.login}/>
+            </a>
             ): (
+              <a className={styles.dial} href='tel:+995500703003'>
               <img src={Login} className={styles.login}/>
+              </a>
             )}
         </div>
         </div>
@@ -70,11 +81,11 @@ function Navbar() {
             <img src={CustomsLogo} className={styles.logo} />
           )}
           <div className={styles.navbarItems}>
-        <Link>{t("navHome")}</Link>
-        <Link>{t("navAbout")}</Link>
-        <Link>{t("navServices")}</Link>
-        <Link>{t("navOffers")}</Link>
-        <Link>{t("navContact")}</Link>
+        <Link to="home" smooth={true} duration={800}>{t("navHome")}</Link>
+        <Link to="about" smooth={true} duration={800}>{t("navAbout")}</Link>
+        <Link to="services" smooth={true} duration={800}>{t("navServices")}</Link>
+        <Link to="offers" smooth={true} duration={800}>{t("navOffers")}</Link>
+        <Link to="contact" smooth={true} duration={800}>{t("navContact")}</Link>
       </div>
         <ChangeLanguage/>
         {scrolling ? (
@@ -82,9 +93,55 @@ function Navbar() {
         ): (
           <img src={Login} className={styles.login}/>
         )}
-        <p className={styles.number}>032 2 242 242</p>
+        <p className={styles.number}>+995 500-70-30-03</p>
         </div>
       )}
+      {isMobile ? (
+        <>
+        <motion.div
+                initial={{ x: "-100%" }}
+                animate={{ x: isOpen ? "0%" : "-105%" }}
+                exit={{ x: "-100%" }}
+                transition={{ type: "tween", stiffness: 10 }}
+                className={styles.sidebar}
+            >
+
+                <button onClick={toggleSidebar} className={styles.closeButton}>
+                    <X size={30} />
+                </button>
+
+                <ul>
+                    <li>
+                        <Link to="home" smooth={true} duration={800} onClick={toggleSidebar}>
+                        {t("navHome")}
+                        </Link>
+                    </li>
+                    <li>
+                        <Link to="about" smooth={true} duration={800} onClick={toggleSidebar}>
+                        {t("navAbout")}
+                        </Link>
+                    </li>
+                    <li>
+                        <Link to="services" smooth={true} duration={800} onClick={toggleSidebar}>
+                        {t("navServices")}
+                        </Link>
+                    </li>
+                    <li>
+                        <Link to="offers" smooth={true} duration={800} onClick={toggleSidebar}>
+                        {t("navOffers")}
+                        </Link>
+                    </li>
+                    <li>
+                        <Link to="contact" smooth={true} duration={800} onClick={toggleSidebar}>
+                        {t("navContact")}
+                        </Link>
+                    </li>
+                </ul>
+            </motion.div>
+
+    {isOpen && <div className={styles.overlay} onClick={toggleSidebar}></div>}
+    </>
+      ): (<></>)}
     </div>
   );
 }

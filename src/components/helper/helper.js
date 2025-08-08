@@ -4,6 +4,7 @@ import About from '../about/about';
 import CustomsPrice from '../customsPrice/customsPrice';
 import Services from '../services/services';
 import Packages from '../packages/packages';
+import Footer from '../footer/footer'
 
 function Helper() {
   return (
@@ -13,6 +14,7 @@ function Helper() {
       <Services/>
       <CustomsPrice/>
       <Packages/>
+      <Footer/>
     </>
   );
 }

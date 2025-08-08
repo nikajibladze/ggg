@@ -45,7 +45,7 @@ function Services() {
       }, []);
 
     return ( 
-        <div className={styles.services}>
+        <div className={styles.services} id='services'>
             <tr className={styles.tr1}></tr>
             <h1 className={styles.title}>{t("servicesTitle")}</h1>
             <div className={styles.container}>

@@ -3,6 +3,8 @@ import styles from './packages.module.css'
 import Services from '../../assets/services.jpg'
 import { useState } from "react";
 import { useTranslation } from 'react-i18next';
+import { Modal, Input, Form, Button, message } from "antd";
+
 
 function Packages() {
 
@@ -18,7 +20,7 @@ function Packages() {
     message: "",
   });
 
-  const [status, setStatus] = useState(""); // To display submission status
+  const [status, setStatus] = useState("");
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -27,7 +29,7 @@ function Packages() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    const endpoint = "https://formspree.io/f/xqaavjjj"; // Replace with your Formspree form endpoint
+    const endpoint = "https://formspree.io/f/xrbpgoon";
     const options = {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -37,9 +39,11 @@ function Packages() {
     try {
       const response = await fetch(endpoint, options);
       if (response.ok) {
+        message.success(t("status"));
         setStatus(t("status"));
         setFormData({ name: "", email: "", number: "", message: "", route: "", cargo: "", companyName: ""}); // Reset form
       } else {
+        message.error(t("error"));
         setStatus("Failed to send the message. Please try again.");
       }
     } catch (error) {
@@ -49,7 +53,7 @@ function Packages() {
   };
 
     return ( 
-        <div className={styles.packagesDiv}>
+        <div className={styles.packagesDiv} id='contact'>
           <h1 className={styles.title}>{t("contactTitle")}</h1>
             <div className={styles.container}>
                 <img src={Services} />
@@ -112,7 +116,6 @@ function Packages() {
                     ></textarea>
                     <button type="submit">{t("send")}</button>
                   </form>
-                  {status && <p>{status}</p>}
                 </div>
            </div>
         </div>
