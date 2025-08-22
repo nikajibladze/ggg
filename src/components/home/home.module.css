@@ -6,18 +6,7 @@
     padding: 0;
     margin: 0;
 }
-.background {
-    z-index: 1;
-    width: 100%;
-}
-.blur {
-    background: rgba(0, 0, 0, 0.6);
-    width: 100%;
-    height: 105.5vh;
-    backdrop-filter: blur(0px);
-    z-index: 10;
-    position: absolute;
-}
+
 .left {
     width: 50%;
     height: 100vh;
@@ -30,6 +19,7 @@
     color: white;
     z-index: 100;
 }
+
 .left div {
     width: 100%;
     margin-top: 5%;
@@ -37,6 +27,7 @@
     display: flex;
     flex-direction: column;
 }
+
 .left h1 {
     font-size: 3.5vw;
     font-family: "Roboto", serif;
@@ -44,10 +35,12 @@
     font-style: normal;
     width: 120%;
 }
+
 tr {
     border-top: 3px solid #4792f4;
     width: 28%;
 }
+
 .left p {
     font-size: 1.7vw;
     font-family: "Roboto", serif;
@@ -56,6 +49,7 @@ tr {
     position: relative;
     bottom: 15%;
 }
+
 .left button {
     width: 8%;
     height: 4.5vh;
@@ -64,50 +58,65 @@ tr {
     border-radius: 10px;
     color: #d6d6d6;
 }
+
 ::-webkit-scrollbar {
-    width: 9px; /* Width of the scrollbar */
-    height: 12px; /* Height of the scrollbar for horizontal scroll */
+    width: 9px;
+    /* Width of the scrollbar */
+    height: 12px;
+    /* Height of the scrollbar for horizontal scroll */
 }
 
 /* Track */
 ::-webkit-scrollbar-track {
-    background: #f0f0f0; /* Background color of the scrollbar track */
-    border-radius: 10px; /* Optional: round the corners */
+    background: #f0f0f0;
+    /* Background color of the scrollbar track */
+    border-radius: 10px;
+    /* Optional: round the corners */
 }
 
 /* Thumb */
 ::-webkit-scrollbar-thumb {
-    background-color: #264653; /* Color of the scrollbar thumb */
-    border-radius: 10px; /* Round the corners of the thumb */
-    border: 3px solid #f0f0f0; /* Adds space around thumb */
+    background-color: #264653;
+    /* Color of the scrollbar thumb */
+    border-radius: 10px;
+    /* Round the corners of the thumb */
+    border: 3px solid #f0f0f0;
+    /* Adds space around thumb */
 }
+
 @media (max-width: 480px) {
     .background {
         width: 100%;
     }
+
     .blur {
         backdrop-filter: blur(0px);
         height: 100vh;
     }
+
     .left {
         width: 80%;
-        
+
     }
+
     .left h1 {
         font-size: 7vw;
         width: 100%;
     }
+
     .left div {
         width: 100%;
         margin-bottom: 25%;
         text-align: center;
     }
+
     .left tr {
         position: relative;
         width: 50%;
         left: 50%;
         transform: translate(-50%);
     }
+
     .left h2 {
         font-size: 9vw;
         font-family: "Roboto", serif;
@@ -116,10 +125,12 @@ tr {
         position: relative;
         bottom: 15%;
     }
+
     .left p {
         font-size: 5vw;
         opacity: 80%;
     }
+
     .left button {
         width: 30%;
         height: 4vh;
@@ -133,4 +144,52 @@ tr {
         font-weight: 300;
         font-style: normal;
     }
+}
+
+
+.parent {
+    display: flex;
+    gap: 25px;
+}
+
+.background {
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Ensure the image fully covers the screen */
+  object-position: center;
+}
+
+.blur {
+  background: rgba(0, 0, 0, 0.6);
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  position: absolute;
+}
+
+
+@media (max-width: 768px) {
+  .background {
+    width: 100%;
+  }
+
+  .blur {
+    backdrop-filter: blur(5px);
+    height: 100vh;
+  }
+
+  .left {
+    width: 80%;
+  }
+
+  .left h1 {
+    font-size: 7vw;
+    width: 100%;
+  }
+
+  .left p {
+    font-size: 5vw;
+    opacity: 80%;
+  }
 }

@@ -1,136 +1,412 @@
-@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
 
+/* Language Selector Container */
 .language-selector {
     position: relative;
-    width: 24px !important;
-    height: 24px !important;
-    cursor: pointer;
-    left: 5%;
-}
-.language-button {
-    position: absolute;
-    width: 270%;
-    display: flex;
-    align-items: center;
-    height: 4vh;
-    border-radius: 100px;
-    background: none;
+    z-index: 1000;
 }
 
-.language-button h1 {
-    font-size: 1vw;
-    margin-left: 50%;
-    color: #264653;
-    font-family: "Roboto", serif;
-    font-weight: 400;
-    font-style: normal;
+/* Main Language Button */
+.language-button {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 25px;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    font-family: 'Inter', sans-serif;
+    position: relative;
+    overflow: hidden;
 }
-.currency-flag:first-child {
-    border: none;
-}
-.navbar-scrolled .currency-flag-main {
-    border: 1.5px solid #4792f4;
-}
-.currency-flag-main{
+
+.language-button::before {
+    content: '';
     position: absolute;
-    top: 52%;
-    left: 20%;
-    transform: translate(-50%, -50%);
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.1) 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.language-button:hover::before {
+    opacity: 1;
+}
+
+.language-button:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.language-button:active {
+    transform: translateY(0);
+}
+
+.language-button.active {
+    background: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Button Content Layout */
+.button-content {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+/* Globe Icon */
+.globe-icon {
+    color: white;
+    opacity: 0.9;
+    transition: all 0.3s ease;
+}
+
+/* Flag Wrapper */
+.flag-wrapper {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.language-button:hover .flag-wrapper {
+    transform: scale(1.1);
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+}
+
+/* Currency Flag Styling */
+.currency-flag-main {
     border-radius: 50% !important;
     display: inline-block !important;
     height: 20px !important;
     width: 20px !important;
-    background-size: 150% !important;
+    background-size: 140% !important;
     background-repeat: no-repeat !important;
     background-position: center !important;
-    border: 1.5px solid white;
+    border: none !important;
+}
+
+/* Language Code */
+.lang-code {
+    color: white;
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    opacity: 0.95;
+}
+
+/* Chevron Icon */
+.chevron-icon {
+    color: white;
+    opacity: 0.8;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.chevron-icon.rotate {
+    transform: rotate(180deg);
+}
+
+/* Scrolled State */
+.language-button.scrolled {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+    border-color: rgba(102, 126, 234, 0.3);
+}
+
+.language-button.scrolled:hover {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%);
+    box-shadow: 0 5px 20px rgba(102, 126, 234, 0.2);
+}
+
+.language-button.scrolled .globe-icon,
+.language-button.scrolled .lang-code,
+.language-button.scrolled .chevron-icon {
+    color: #667eea;
+}
+
+.language-button.scrolled .flag-wrapper {
+    box-shadow: 0 2px 4px rgba(102, 126, 234, 0.2);
+}
+
+/* Dropdown Menu */
+.dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    min-width: 180px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
+    padding: 0.5rem;
+    z-index: 1001;
+    animation: slideDown 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+.dropdown::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    right: 24px;
+    width: 12px;
+    height: 12px;
+    background: white;
+    transform: rotate(45deg);
+    border-left: 1px solid rgba(0, 0, 0, 0.05);
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.dropdown-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+/* Dropdown Items */
+.dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background: transparent;
+    border: none;
+    border-radius: 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #374151;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+    position: relative;
+    overflow: hidden;
+}
+
+.dropdown-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent 0%, rgba(102, 126, 234, 0.05) 50%, transparent 100%);
+    transition: left 0.5s ease;
+}
+
+.dropdown-item:hover::before {
+    left: 100%;
+}
+
+.dropdown-item:hover {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.08) 0%, rgba(118, 75, 162, 0.08) 100%);
+    transform: translateX(4px);
+}
+
+.dropdown-item:active {
+    transform: scale(0.98);
+}
+
+.dropdown-item.active {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.15) 0%, rgba(118, 75, 162, 0.15) 100%);
+    color: #667eea;
+}
+
+/* Dropdown Flag Wrapper */
+.flag-wrapper-dropdown {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+    flex-shrink: 0;
 }
 
 .currency-flag {
-    position: absolute;
-    top: 52%;
-    left: 12px;
-    transform: translate(-50%, -50%);
     border-radius: 50% !important;
     display: inline-block !important;
     height: 24px !important;
     width: 24px !important;
-    background-size: 150% !important;
+    background-size: 140% !important;
     background-repeat: no-repeat !important;
     background-position: center !important;
+    border: none !important;
 }
 
-/* .currency-flag:hover {
-    outline: 10px solid #f2f9ff;
-} */
-
-.dropdown {
-    position: absolute;
-    top: 193%;
-    right: -80%;
-    width: 180px;
-    border-radius: 10px;
-    background-color: #ffffff;
-    z-index: 1;
-    -webkit-box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .15);
-    box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .15);
-    padding: 8px 10px;
-    z-index: 3;
-    color: #B2B2FF;
+.language-name {
+    flex: 1;
+    text-align: left;
 }
 
-.dropdown::after {
-    content: '';
-    width: 13px;
-    height: 13px;
-    position: absolute;
-    top: -6px;
-    right: 16px;
-    transform: rotate(45deg);
-    transition: 0.5s;
+.checkmark {
+    color: #667eea;
+    font-weight: 600;
+    margin-left: auto;
+    font-size: 1rem;
 }
 
-.dropdown-item {
-    display: flex;
-    align-items: center;
-    position: relative;
-    height: 37px;
-    left: 10px;
-    padding: 5px;
-    cursor: pointer;
-    transition: 0.5s;
+/* Mobile Styles */
+@media (max-width: 768px) {
+    .language-button {
+        padding: 0.4rem 0.75rem;
+        min-height: 32px;
+    }
+    
+    .button-content {
+        gap: 0.4rem;
+    }
+    
+    .globe-icon {
+        width: 14px;
+        height: 14px;
+    }
+    
+    .flag-wrapper {
+        width: 20px;
+        height: 20px;
+    }
+    
+    .currency-flag-main {
+        height: 18px !important;
+        width: 18px !important;
+    }
+    
+    .lang-code {
+        font-size: 0.8rem;
+    }
+    
+    .chevron-icon {
+        width: 12px;
+        height: 12px;
+    }
+    
+    .dropdown {
+        right: -10px;
+        min-width: 160px;
+    }
+    
+    .dropdown-item {
+        padding: 0.6rem 0.8rem;
+        font-size: 0.85rem;
+    }
+    
+    .flag-wrapper-dropdown {
+        width: 24px;
+        height: 24px;
+    }
+    
+    .currency-flag {
+        height: 22px !important;
+        width: 22px !important;
+    }
 }
 
-.dropdown-item p {
-    margin: 0 0 0 35px;
-}
-
-/* .dropdown-item:hover {
-    border-bottom: 1px solid #B2B2FF;
-} */
-
-.dropdown-item .currency-flag {
-    margin-right: 8px;
-}
+/* Extra Small Mobile */
 @media (max-width: 480px) {
     .language-button {
-        background: none;
-        width: 100%;
-        height: 3.1vh;
+        padding: 0.35rem 0.5rem;
     }
-    .language-selector {
-        right: 0%;
-    }
-    .language-button h1 {
+    
+    /* Hide globe icon on very small screens */
+    .globe-icon {
         display: none;
     }
+    
+    .button-content {
+        gap: 0.35rem;
+    }
+    
+    .flag-wrapper {
+        width: 18px;
+        height: 18px;
+    }
+    
     .currency-flag-main {
-        border: 1.5px solid white;
+        height: 16px !important;
+        width: 16px !important;
     }
-    .navbar-scrolled {
-        box-shadow: none;
+    
+    .lang-code {
+        font-size: 0.75rem;
     }
-    .navbar-scrolled .currency-flag-main {
-        border: 1.5px solid #264653;
+}
+
+/* Animations */
+@keyframes ripple {
+    0% {
+        transform: scale(0);
+        opacity: 1;
     }
+    100% {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+.language-button:active::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 5px;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    animation: ripple 0.6s ease-out;
+}
+
+/* Accessibility */
+.language-button:focus-visible {
+    outline: 2px solid #667eea;
+    outline-offset: 2px;
+}
+
+.dropdown-item:focus-visible {
+    outline: 2px solid #667eea;
+    outline-offset: -2px;
+}
+
+/* Prevent text selection */
+.language-button,
+.dropdown-item {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
 }

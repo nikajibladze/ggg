@@ -1,94 +1,462 @@
-@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
+* {
+    box-sizing: border-box;
+}
+
+/* Main Container */
 .services {
     width: 100%;
-    height: 120vh;
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
-    background: rgb(250, 250, 250);
+    align-items: center;
+    padding: 80px 20px;
+    background: linear-gradient(180deg, #f8f9ff 0%, #ffffff 50%, #f8f9ff 100%);
+    position: relative;
+    overflow: hidden;
 }
 
-.container {
-    position: relative;
-    left: 50%;
-    transform: translate(-50%);
-    top: 20%;
-    width: 80%;
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    grid-column-gap: 10%;
-    grid-row-gap: 20%;
+/* Background Pattern */
+.backgroundPattern {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 80% 50%, rgba(118, 75, 162, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 50% 100%, rgba(243, 147, 251, 0.05) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+/* Header Section */
+.header {
     text-align: center;
-}
-.service {
-    width: 110%;
-    height: 100%;
-    font-family: "Roboto", serif;
-    font-style: normal;
-    background: white;
-    border-radius: 10px;
-}
-.service h1 {
-    font-size: 1.7vw;
-    color: #343434;
-    font-weight: 400;
-}
-.service p {
-    font-size: 1.3vw;
-    font-weight: 300;
-    width: 90%;
+    margin-bottom: 4rem;
     position: relative;
-    left: 50%;
-    transform: translate(-50%);
+    z-index: 1;
 }
-.service img {
-    width: 15%;
-    margin-top: 5%;
+
+.titleWrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
 }
+
 .tr1 {
-    position: relative;
-    top: 10%;
-    left: 10%;
-    border-top: 3px solid #4792f4;
-    width: 15%;
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+    border-radius: 2px;
+    animation: expandWidth 1s ease-out;
 }
+
+@keyframes expandWidth {
+    from {
+        width: 0;
+        opacity: 0;
+    }
+    to {
+        width: 80px;
+        opacity: 1;
+    }
+}
+
 .title {
-    position: relative;
-    top: 10%;
-    margin-left: 10%;
-    font-size: 2.5vw;
-    font-family: "Roboto", serif;
-    font-weight: 400;
-    font-style: normal;
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    color: #1f2937;
+    margin: 0;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.02em;
 }
+
+.subtitle {
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
+    font-weight: 400;
+    color: #6b7280;
+    margin: 0;
+    max-width: 600px;
+}
+
+/* Services Grid */
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    width: 100%;
+    max-width: 1200px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Service Card */
+.serviceCard {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    min-height: 320px;
+}
+
+.serviceCard:hover {
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+    border-color: transparent;
+}
+
+/* Icon Wrapper */
+.iconWrapper {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    position: relative;
+    transition: all 0.4s ease;
+}
+
+.iconInner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.4s ease;
+}
+
+.serviceIcon {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+    transition: all 0.4s ease;
+}
+
+.serviceCard:hover .serviceIcon {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.serviceCard:hover .iconInner {
+    transform: scale(1.1);
+}
+
+.iconGlow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    opacity: 0;
+    filter: blur(20px);
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+}
+
+.serviceCard:hover .iconGlow {
+    opacity: 0.3;
+}
+
+/* Service Content */
+.serviceName {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #1f2937;
+    margin: 0 0 0.75rem 0;
+    transition: color 0.3s ease;
+}
+
+.serviceDescription {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 400;
+    color: #6b7280;
+    margin: 0 0 1.5rem 0;
+    line-height: 1.6;
+    flex-grow: 1;
+}
+
+/* Learn More Button */
+.learnMore {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background: transparent;
+    border: 1px solid #e5e7eb;
+    border-radius: 25px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    margin-top: auto;
+}
+
+.learnMore:hover {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+    transform: translateY(-2px);
+}
+
+.arrow {
+    transition: transform 0.3s ease;
+}
+
+/* Card Hover Effect */
+.cardHoverEffect {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 20px;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+}
+
+/* Floating Shapes */
+.floatingShape1 {
+    position: absolute;
+    top: 10%;
+    right: 5%;
+    width: 200px;
+    height: 200px;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+    border-radius: 50%;
+    filter: blur(40px);
+    animation: float1 20s infinite ease-in-out;
+    pointer-events: none;
+}
+
+.floatingShape2 {
+    position: absolute;
+    bottom: 10%;
+    left: 5%;
+    width: 150px;
+    height: 150px;
+    background: linear-gradient(135deg, rgba(243, 147, 251, 0.1) 0%, rgba(79, 172, 254, 0.1) 100%);
+    border-radius: 50%;
+    filter: blur(40px);
+    animation: float2 15s infinite ease-in-out;
+    pointer-events: none;
+}
+
+@keyframes float1 {
+    0%, 100% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+    33% {
+        transform: translate(30px, -30px) rotate(120deg);
+    }
+    66% {
+        transform: translate(-20px, 20px) rotate(240deg);
+    }
+}
+
+@keyframes float2 {
+    0%, 100% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+    33% {
+        transform: translate(-30px, 30px) rotate(-120deg);
+    }
+    66% {
+        transform: translate(20px, -20px) rotate(-240deg);
+    }
+}
+
+/* Responsive Design */
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .container {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+        padding: 0 1rem;
+    }
+}
+
+/* Large Mobile */
+@media (max-width: 768px) {
+    .services {
+        padding: 60px 15px;
+    }
+
+    .header {
+        margin-bottom: 3rem;
+    }
+
+    .title {
+        font-size: 2rem;
+    }
+
+    .subtitle {
+        font-size: 0.95rem;
+        padding: 0 1rem;
+    }
+
+    .container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+
+    .serviceCard {
+        padding: 1.5rem;
+        min-height: 280px;
+    }
+
+    .iconWrapper {
+        width: 70px;
+        height: 70px;
+        margin-bottom: 1rem;
+    }
+
+    .serviceIcon {
+        width: 35px;
+        height: 35px;
+    }
+
+    .serviceName {
+        font-size: 1.1rem;
+    }
+
+    .serviceDescription {
+        font-size: 0.85rem;
+        margin-bottom: 1rem;
+    }
+
+    .learnMore {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.85rem;
+    }
+}
+
+/* Small Mobile */
 @media (max-width: 480px) {
     .services {
-        height: 70vh;
+        padding: 50px 10px;
+        min-height: auto;
     }
-    .title {
-        text-align: center;
-        font-size: 4vw;
-        width: 80%;
+
+    .header {
+        margin-bottom: 2rem;
     }
+
     .tr1 {
-        position: relative;
-        left: 50%;
-        transform: translate(-50%);
-        width: 30%;
+        width: 60px;
+        height: 3px;
     }
+
+    .title {
+        font-size: 1.75rem;
+    }
+
+    .subtitle {
+        font-size: 0.9rem;
+    }
+
     .container {
-        grid-template-columns: 1fr 1fr;
-        grid-column-gap: 12%;
-        grid-row-gap: 10%;
-        top: 20%;
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        max-width: 350px;
+        margin: 0 auto;
     }
-    .service {
-        height: 110%;
+
+    .serviceCard {
+        padding: 1.75rem;
+        min-height: auto;
     }
-    .service h1 {
-        font-size: 2.7vw;
+
+    .iconWrapper {
+        width: 75px;
+        height: 75px;
     }
-    .service p {
-        font-size: 2vw;
+
+    .serviceIcon {
+        width: 38px;
+        height: 38px;
+    }
+
+    .serviceName {
+        font-size: 1.15rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .serviceDescription {
+        font-size: 0.9rem;
+    }
+
+    .floatingShape1,
+    .floatingShape2 {
+        display: none;
+    }
+}
+
+/* Extra Small Mobile */
+@media (max-width: 360px) {
+    .container {
+        max-width: 300px;
+    }
+
+    .serviceCard {
+        padding: 1.5rem 1rem;
+    }
+
+    .title {
+        font-size: 1.5rem;
+    }
+
+    .subtitle {
+        font-size: 0.85rem;
+    }
+}
+
+/* Hover Effects Disabled for Touch Devices */
+@media (hover: none) {
+    .serviceCard:hover {
+        transform: none;
+    }
+
+    .learnMore:hover {
+        transform: none;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .floatingShape1,
+    .floatingShape2 {
+        animation: none;
     }
 }

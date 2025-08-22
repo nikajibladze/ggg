@@ -1,118 +1,1035 @@
-@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Inria+Serif:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Raleway:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+* {
+  box-sizing: border-box;
+}
 
 .packagesDiv {
-    width: 100%;
-    height: 120vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    background: rgb(255,255,255);
-}
-.title {
-  font-size: 3vw;
-  color: #343434;
-  font-family: "Roboto", serif;
-  font-style: normal;
-  font-weight: 400;
-  margin-top: 5%;
-}
-.container {
-  width: 80%;
-  height: 60vh;
-  position: relative;
-  top: 13%;
+  width: 100%;
+  min-height: 100vh;
   display: flex;
-  justify-content: space-between;
-}
-.containerChild h1 {
-  font-size: 3vw;
-  font-family: "Roboto", serif;
-  font-weight: 400;
-  font-style: normal;
-  color: #343434;
-}
-.containerChild p {
-  color: #343434;
-  width: 90%;
-  font-size: 1.5vw;
-  font-family: "Roboto", serif;
-  font-weight: 300;
-  font-style: normal;
-}
-.containerChild {
-  width: 40%;
-}
-.container img {
-  width: 33vw;
-  height: 50vh;
-  border-radius: 5px;
-  margin-top: 5%;
-}
-.containerChild form {
-  display: flex;
-  height: 70vh;
-  width: 80%;
   flex-direction: column;
-  justify-content: space-around;
-}
-.containerChild form input {
-  height: 4vh;
-  border-radius: 5px;
-  outline: none;
-  border: 1px solid rgb(148, 148, 148);
-  padding-left: 10px;
-}
-.containerChild form textarea {
-  height: 15vh;
-  border-radius: 5px;
-  outline: none;
-  border: 1px solid rgb(148, 148, 148);
-  padding-left: 10px;
-  resize: none;
-}
-.containerChild button {
-  height: 5vh;
-  border-radius: 5px;
-  outline: none;
-  border: none;
-  background: #4792f4;
-  color: white;
-  cursor: pointer;
-  transition: 0.5s;
-}
-.containerChild button:hover {
-  background: #4792f4e1;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+  padding: 60px 20px;
+  position: relative;
+  overflow: hidden;
 }
 
+.packagesDiv::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+              radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+              radial-gradient(circle at 40% 40%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.title {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  color: #ffffff;
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  margin-bottom: 2rem;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  letter-spacing: -0.02em;
+}
+
+.container {
+  width: 100%;
+  max-width: 1400px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  position: relative;
+  z-index: 1;
+  align-items: start;
+  padding: 0 2rem;
+}
+
+.imageContainer {
+  position: sticky;
+  top: 100px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  transform: perspective(1000px) rotateY(-5deg);
+  transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f3f4f6;
+}
+
+.imageContainer:hover {
+  transform: perspective(1000px) rotateY(0deg) scale(1.02);
+}
+
+.container img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  max-height: 600px;
+}
+
+.imageOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+  pointer-events: none;
+}
+
+.containerChild {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border-radius: 20px;
+  padding: 2.5rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.formGroup {
+  position: relative;
+}
+
+.input,
+.textarea,
+.select {
+  width: 100%;
+  padding: 1rem 1.25rem;
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  background: #ffffff;
+  color: #1f2937;
+}
+
+.select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 1.5em;
+  padding-right: 3rem;
+}
+
+.input:focus,
+.textarea:focus,
+.select:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: #9ca3af;
+  font-weight: 400;
+}
+
+.textarea {
+  min-height: 120px;
+  resize: vertical;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Input with info button */
+.inputWithInfo {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.inputWithInfo .input {
+  flex: 1;
+}
+
+.infoButton {
+  padding: 0.75rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.infoButton:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+/* Required files section */
+.requiredFilesSection {
+  margin-top: 0.5rem;
+  padding: 1.5rem;
+  background: #f9fafb;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+}
+
+.sectionTitle {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin-bottom: 1rem;
+}
+
+.fileUploadGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.fileUploadItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.fileLabel {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #4b5563;
+}
+
+.required {
+  color: #ef4444;
+  margin-left: 0.25rem;
+}
+
+.fileInputWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.fileInput {
+  display: none;
+}
+
+.fileUploadButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 10px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  width: fit-content;
+}
+
+.fileUploadButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+}
+
+.uploadedFileInfo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: white;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  transition: all 0.2s;
+}
+
+.uploadedFileInfo:hover {
+  background: #f9fafb;
+  border-color: #d1d5db;
+}
+
+/* .fileName {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #1f2937;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+} */
+
+.fileSize {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+.removeFile {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0.25rem;
+  color: #ef4444;
+  transition: all 0.2s;
+  border-radius: 4px;
+}
+
+.removeFile:hover {
+  background: #fee2e2;
+  transform: scale(1.1);
+}
+
+.submitButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 1rem 2rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 10px 15px -3px rgba(102, 126, 234, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.submitButton::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, transparent 100%);
+  transform: translateX(-100%);
+  transition: transform 0.5s;
+}
+
+.submitButton:hover::before {
+  transform: translateX(0);
+}
+
+.submitButton:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 25px -5px rgba(102, 126, 234, 0.4);
+}
+
+.submitButton:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.sendIcon {
+  transition: transform 0.3s;
+}
+
+.submitButton:hover .sendIcon {
+  transform: translateX(3px);
+}
+
+.loadingSpinner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.spinner {
+  animation: rotate 2s linear infinite;
+  width: 24px;
+  height: 24px;
+}
+
+.path {
+  stroke: white;
+  stroke-linecap: round;
+  animation: dash 1.5s ease-in-out infinite;
+}
+
+@keyframes rotate {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes dash {
+  0% {
+    stroke-dasharray: 1, 150;
+    stroke-dashoffset: 0;
+  }
+  50% {
+    stroke-dasharray: 90, 150;
+    stroke-dashoffset: -35;
+  }
+  100% {
+    stroke-dasharray: 90, 150;
+    stroke-dashoffset: -124;
+  }
+}
+
+/* Large screens */
+@media (min-width: 1200px) {
+  .container {
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    max-width: 1600px;
+  }
+  
+  .container img {
+    max-height: 700px;
+  }
+
+  .fileUploadGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Tablet styles */
+@media (max-width: 768px) {
+  .container {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 0 1rem;
+  }
+
+  .imageContainer {
+    transform: none;
+    height: 300px;
+    position: relative;
+    top: 0;
+  }
+  
+  .container img {
+    max-height: 300px;
+  }
+
+  .imageContainer:hover {
+    transform: scale(1.02);
+  }
+
+  .formRow {
+    grid-template-columns: 1fr;
+  }
+
+  .containerChild {
+    padding: 2rem;
+  }
+
+  .fileUploadGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Mobile styles */
 @media (max-width: 480px) {
   .packagesDiv {
-    height: 120vh;
+    padding: 40px 15px;
+    justify-content: flex-start;
   }
-  .container {
-    flex-direction: column;
-    top: 5%;
-  }
-  .container {
-    width: 100%;
-    align-items: center;
-  }
-  .containerChild {
-    width: 90%;
-    align-items: center;
-    display: flex;
-    flex-direction: column;
-    margin-top: 10%;
-  }
-  .container img {
-    width: 75vw;
-    height: 30vh;
-    margin-top: 0%;
-  }
+
   .title {
-    text-align: center;
-    font-size: 4.2vw;
-    width: 80%;
+    font-size: 1.75rem;
+    margin-bottom: 1.5rem;
+    margin-top: 1rem;
+  }
+  
+  .container {
+    padding: 0;
+  }
+
+  .containerChild {
+    padding: 1.5rem;
+    border-radius: 15px;
+  }
+
+  .input,
+  .textarea,
+  .select {
+    padding: 0.875rem 1rem;
+    font-size: 0.9rem;
+  }
+
+  .fileUploadButton {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .submitButton {
+    padding: 0.875rem 1.5rem;
+    font-size: 0.95rem;
+  }
+
+  .imageContainer {
+    height: 250px;
+  }
+  
+  .container img {
+    max-height: 250px;
+  }
+
+  .form {
+    gap: 1rem;
+  }
+
+  .requiredFilesSection {
+    padding: 1rem;
+  }
+
+  .inputWithInfo {
+    flex-direction: column;
+  }
+
+  .inputWithInfo .input {
+    width: 100%;
+  }
+
+  .infoButton {
+    width: 100%;
+  }
+}
+
+/* Subtle fade-in animation for the whole container */
+.container {
+  animation: fadeIn 0.6s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* packages.module.css - Animation additions */
+
+/* ============================================
+   FILE COUNT BADGE AND ANIMATIONS
+   ============================================ */
+.fileCount {
+  margin-left: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  animation: slideInFade 0.4s ease-out;
+}
+
+.fileCountBadge {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.75em;
+  font-weight: 600;
+  animation: bounceIn 0.5s ease-out;
+}
+
+.fileCountText {
+  color: #666;
+  font-size: 0.85em;
+  font-weight: normal;
+}
+
+/* ============================================
+   UPLOAD BUTTON ENHANCEMENTS
+   ============================================ */
+.fileUploadButton {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.2);
+}
+
+.fileUploadButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.3);
+  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}
+
+.fileUploadButton:active {
+  transform: translateY(0);
+}
+
+.uploadIcon {
+  transition: transform 0.3s ease;
+}
+
+.fileUploadButton:hover .uploadIcon {
+  transform: rotate(10deg) scale(1.1);
+}
+
+/* Ripple effect on click */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.7);
+  transform: scale(0);
+  pointer-events: none;
+}
+
+.fileUploadButton:active .ripple {
+  animation: rippleEffect 0.6s ease-out;
+}
+
+/* ============================================
+   FILES CONTAINER ANIMATIONS
+   ============================================ */
+.uploadedFilesContainer {
+  margin-top: 12px;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 16px;
+  background: linear-gradient(135deg, #f5f7fa 0%, #f0f0f0 100%);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  animation: slideIn 0.4s ease-out;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.uploadedFilesContainer.slideIn {
+  animation: slideInFromTop 0.4s ease-out;
+}
+
+.filesHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid rgba(102, 126, 234, 0.1);
+}
+
+.filesTitle {
+  font-weight: 600;
+  color: #333;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.filesTitle svg {
+  color: #667eea;
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* ============================================
+   REMOVE ALL BUTTON
+   ============================================ */
+.removeAllButton {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ff4444 100%);
+  color: white;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85em;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 2px 8px rgba(255, 68, 68, 0.2);
+}
+
+.removeAllButton:hover {
+  background: linear-gradient(135deg, #ff4444 0%, #cc0000 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(255, 68, 68, 0.3);
+}
+
+.removeAllButton:active {
+  transform: translateY(0);
+}
+
+/* ============================================
+   FILE ITEM ANIMATIONS
+   ============================================ */
+.filesList {
+  max-height: 300px;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+.filesList::-webkit-scrollbar {
+  width: 6px;
+}
+
+.filesList::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.filesList::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 3px;
+}
+
+.filesList::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+.uploadedFileInfo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  margin-bottom: 8px;
+  background: white;
+  border: 1px solid rgba(102, 126, 234, 0.1);
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  transform-origin: left center;
+}
+
+.uploadedFileInfo:hover {
+  background: linear-gradient(135deg, #f8f9ff 0%, #f0f2ff 100%);
+  border-color: rgba(102, 126, 234, 0.3);
+  transform: translateX(4px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.1);
+}
+
+/* File icon */
+.fileIcon {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 8px;
+  animation: rotateIn 0.5s ease-out;
+}
+
+.fileIcon svg {
+  color: white;
+}
+
+.fileDetails {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  gap: 4px;
+}
+
+.fileName {
+  font-size: 0.9em;
+  color: #333;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fileSize {
+  font-size: 0.8em;
+  color: #888;
+}
+
+/* ============================================
+   REMOVE FILE BUTTON
+   ============================================ */
+.removeFile {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.removeFile:hover {
+  background: #ff4444;
+  border-color: #ff4444;
+  transform: rotate(90deg) scale(1.1);
+}
+
+.removeFile:hover svg {
+  color: white;
+}
+
+.removeFile svg {
+  color: #999;
+  transition: color 0.3s ease;
+}
+
+/* ============================================
+   ANIMATION STATES
+   ============================================ */
+
+/* File adding animation */
+.fileAdding {
+  animation: slideInRight 0.5s ease-out, pulseGlow 0.5s ease-out;
+}
+
+/* File removing animation */
+.fileRemoving {
+  animation: slideOutLeft 0.3s ease-in forwards;
+}
+
+/* Files removing all animation (staggered) */
+.fileRemovingAll {
+  animation: slideOutRight 0.4s ease-in forwards;
+}
+
+.fileRemovingAll:nth-child(1) { animation-delay: 0ms; }
+.fileRemovingAll:nth-child(2) { animation-delay: 50ms; }
+.fileRemovingAll:nth-child(3) { animation-delay: 100ms; }
+.fileRemovingAll:nth-child(4) { animation-delay: 150ms; }
+.fileRemovingAll:nth-child(5) { animation-delay: 200ms; }
+.fileRemovingAll:nth-child(6) { animation-delay: 250ms; }
+.fileRemovingAll:nth-child(7) { animation-delay: 300ms; }
+
+/* ============================================
+   KEYFRAME ANIMATIONS
+   ============================================ */
+
+@keyframes slideInFromTop {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideOutLeft {
+  from {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-30px) scale(0.8);
+  }
+}
+
+@keyframes slideOutRight {
+  from {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(30px) scale(0.8);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInFade {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes rotateIn {
+  from {
+    opacity: 0;
+    transform: rotate(-180deg) scale(0);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0) scale(1);
+  }
+}
+
+@keyframes pulseGlow {
+  0% {
+    box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(102, 126, 234, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(102, 126, 234, 0);
+  }
+}
+
+@keyframes rippleEffect {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* ============================================
+   LOADING STATES
+   ============================================ */
+.fileUploadItem.loading {
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.fileUploadButton.loading {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+/* ============================================
+   SUCCESS FEEDBACK
+   ============================================ */
+.uploadSuccess {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 16px 24px;
+  background: linear-gradient(135deg, #00c851 0%, #00ff88 100%);
+  color: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 200, 81, 0.3);
+  animation: slideInRight 0.4s ease-out, slideOutRight 0.4s ease-in 2.6s forwards;
+  z-index: 9999;
+}
+
+.fileDetails {
+  display: flex;
+  flex-direction: column;
+  min-width: 0; /* ეს აუცილებელია! */
+}
+
+.fileName {
+  font-size: 0.9em;
+  color: #333;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 20ch;
+  min-width: 0;
+  display: block;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+@media (max-width: 768px) {
+  .uploadedFilesContainer {
+    padding: 12px;
+  }
+  
+  .uploadedFileInfo {
+    padding: 10px;
+  }
+  
+  .fileIcon {
+    width: 30px;
+    height: 30px;
+  }
+  
+  .fileName {
+    font-size: 0.85em;
+  }
+  
+  .fileSize {
+    font-size: 0.75em;
   }
 }

@@ -27,7 +27,7 @@ function Home() {
         <img src={background} className={styles.background} />
       )}
       <div className={styles.left}>
-        <div>
+        <div className={styles.parent}>
           <tr></tr>
           <h1>{t('welcome')}</h1>
           <p>{t("desc")}</p>

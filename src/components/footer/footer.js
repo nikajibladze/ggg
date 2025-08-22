@@ -1,32 +1,54 @@
-import React, { Component } from 'react';
-import styles from './footer.module.css'
-import phone from '../../assets/phoneicon.svg'
-import email from '../../assets/Emailicon.svg'
+import React from 'react';
+import styles from './footer.module.css';
+import phoneIcon from '../../assets/phoneicon.svg';
+import emailIcon from '../../assets/Emailicon.svg';
 import { useTranslation } from 'react-i18next';
+import { motion } from 'framer-motion';
 
-function Footer() {
+const Footer = () => {
+  const { t } = useTranslation();
 
-      const { t } = useTranslation();
-    
-    return ( 
-        <div className={styles.footer}>
-            <h1>{t("navContact")}</h1>
-            <div className={styles.footerItems}>
-                    <span>
-                        <img src={phone} />
-                        <a href='tel:+995500703003'>+995 500-70-30-03</a>
-                    </span>
-                    <span>
-                        <img src={email} />
-                        <a href='mailto:geoglobalgate@gmail.com'>geoglobalgate@gmail.com</a>
-                    </span>
-                    
-            </div>
-            <div className={styles.rights}>
-                <p>Copyright © 2025 - All Rights Reserved</p>
-            </div>
-        </div>
-     );
-}
+  return (
+    <motion.footer
+      className={styles.footer}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.6, ease: 'easeOut' }}
+    >
+      <motion.h2
+        className={styles.title}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.3 }}
+      >
+        {t("navContact")}
+      </motion.h2>
+
+      <motion.div
+        className={styles.contacts}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.5 }}
+      >
+        <a className={styles.item} href="tel:+995500703003">
+          <img src={phoneIcon} alt="Phone" />
+          +995 500-70-30-03
+        </a>
+        <a className={styles.item} href="mailto:geoglobalgate@gmail.com">
+          <img src={emailIcon} alt="Email" />
+          geoglobalgate@gmail.com
+        </a>
+      </motion.div>
+
+      <motion.div
+        className={styles.rights}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.7 }}
+      >
+        © 2025 – All Rights Reserved
+      </motion.div>
+    </motion.footer>
+  );
+};
 
 export default Footer;
